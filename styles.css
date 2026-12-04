@@ -1451,7 +1451,27 @@ html, body { min-height: 100%; }
     background: var(--portfolio-background);
     color: var(--mobile-label);
   }
-  .mobile-section-menu__dialog[data-entering] .mobile-section-menu__panel {
+  .contact-notice { pointer-events: auto; text-align: left; }
+  .contact-notice__panel p { margin: 0; font: 400 16px/1.4 var(--portfolio-font); }
+  .contact-notice__actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .contact-notice__actions > * {
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--mobile-setting-surface);
+    color: var(--mobile-setting-text);
+    font: 400 14px/17px var(--portfolio-font);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .contact-notice__actions > :focus-visible { outline: 1px solid currentColor; outline-offset: -3px; }
+  .mobile-section-menu__dialog[open] .mobile-section-menu__panel {
     animation: mobile-sections-in 280ms cubic-bezier(.22, .8, .24, 1) both;
   }
   .mobile-section-menu__items { display: grid; gap: 18px; margin-block: -3px; }
@@ -1633,7 +1653,7 @@ html, body { min-height: 100%; }
 }
 @keyframes mobile-sections-backdrop { from { opacity: 0; } to { opacity: 1; } }
 @media (width < 1024px) and (prefers-reduced-motion: reduce) {
-  .mobile-section-menu__dialog[data-entering] .mobile-section-menu__panel, .mobile-section-menu__dialog::backdrop { animation: none; }
+  .mobile-section-menu__dialog[open] .mobile-section-menu__panel, .mobile-section-menu__dialog::backdrop { animation: none; }
   .mobile-section-menu__trigger svg { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) {
